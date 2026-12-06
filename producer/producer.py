@@ -1,0 +1,33 @@
+import json
+import time
+import random
+from kafka import KafkaProducer
+
+# 1. Connect to Kafka
+producer = KafkaProducer(
+    bootstrap_servers='localhost:9092',
+    value_serializer=lambda v: json.dumps(v).encode('utf-8')
+)
+
+print("Starting data transmission... 🚀")
+
+# 2. Loop to send 20 messages (to keep the test short)
+for i in range(20):
+    # 3. Data payload to send
+    message = {
+        "trade_id": i,
+        "symbol": "BTCUSDT",
+        "price": round(random.uniform(60000, 65000), 2),
+        "timestamp": time.time()
+    }
+    
+    # 4. Send message to Kafka
+    producer.send('crypto-trades', message)
+    print(f"Sent: {message}")
+    
+    # 5. Wait 1 second before sending the next message
+    time.sleep(1)
+
+# 6. Ensure all buffered messages are sent
+producer.flush()
+print("Transmission completed successfully! ✅")
