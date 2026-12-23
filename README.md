@@ -1,7 +1,9 @@
 ```markdown
 # Real-Time Crypto Market Intelligence Platform 🚀
 
-An end-to-end streaming data engineering pipeline that ingests live cryptocurrency trade data from **Binance WebSocket**, processes it in real time using **Apache Spark Structured Streaming**, archives raw data to **HDFS**, exposes SQL analytics via **Apache Hive**, and publishes 1-minute aggregations to **Kafka**.
+An end-to-end streaming data engineering pipeline that ingests live cryptocurrency trade data from **Binance WebSocket**,
+processes it in real time using **Apache Spark Structured Streaming**, 
+archives raw data to **HDFS**, exposes SQL analytics via **Apache Hive**, and publishes 1-minute aggregations to **Kafka**.
 
 ---
 
